@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+dist/
+native/.build/
+native/build/
+*.tgz
+*.log
+.env
+.env.*
+!.env.example

@@ -1,0 +1,18 @@
+# Example override. All complex routes stay disabled until the user explicitly enables one.
+- id: dsh-gesture-mouse
+  config:
+    autoStart: false
+    helperAppPath: ''
+    socketPath: ''
+    sensitivity: 1400
+    cameraFPS: 30
+    minimumConfidence: 0.45
+    routes:
+      - gestureId: creator_start
+        enabled: false
+        mode: deepseek
+        action: session.create
+        promptTemplate: 'Gesture {{gestureId}} triggered at {{timestamp}} with confidence {{confidence}}.'
+        cooldownMs: 10000
+        dedupeWindowMs: 3000
+        maxRunsPerMinute: 3

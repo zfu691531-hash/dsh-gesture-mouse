@@ -1,0 +1,88 @@
+{
+  "name": "dsh-gesture-mouse",
+  "version": "0.1.0",
+  "description": "DSH plugin that drives a local macOS camera gesture mouse helper.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "dist",
+    "native/build/GestureMouse.app",
+    "docs",
+    "examples",
+    "scripts/doctor.sh",
+    "cordis.patch.yml",
+    "README.md",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build:helper": "bash ./scripts/build-helper.sh",
+    "build:plugin": "tsup",
+    "build": "npm run build:helper && npm run build:plugin",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build:plugin && node --test test/*.test.mjs",
+    "doctor": "bash ./scripts/doctor.sh",
+    "check:secrets": "bash ./scripts/check-no-secrets.sh",
+    "audit:prod": "npm audit --omit=dev",
+    "verify": "npm run typecheck && npm test && npm run build:helper && npm run doctor && npm run check:secrets && npm run audit:prod",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.18.1"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-tools": "^0.1.0-rc.6",
+    "@types/node": "^20.14.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.6.3"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-tools": "^0.1.0-rc.6"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zfu691531-hash/dsh-gesture-mouse.git"
+  },
+  "homepage": "https://github.com/zfu691531-hash/dsh-gesture-mouse#readme",
+  "bugs": {
+    "url": "https://github.com/zfu691531-hash/dsh-gesture-mouse/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "macos",
+    "gesture",
+    "computer-vision",
+    "accessibility"
+  ],
+  "os": ["darwin"],
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

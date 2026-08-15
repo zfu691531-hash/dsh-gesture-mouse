@@ -1,0 +1,13 @@
+# macOS camera gesture mouse plugin. The native helper is inert until the
+# plugin starts it; all complex trigger routes are disabled by default.
+- insert:
+    - id: dsh-gesture-mouse
+      name: 'dsh-gesture-mouse'
+      config:
+        autoStart: false
+        helperAppPath: ''
+        socketPath: ''
+        sensitivity: 1400
+        cameraFPS: 30
+        minimumConfidence: 0.45
+        routes: []
