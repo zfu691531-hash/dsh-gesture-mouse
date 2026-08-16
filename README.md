@@ -103,6 +103,7 @@ dsh plugin --profile web remove dsh-gesture-mouse
 
 - V0 参数尚需真人真机标定；不要把它作为唯一输入设备。
 - 复杂 DeepSeek 路由尚未执行 `session.prompt`，当前只返回计划。
+- 在 E1–E7、Intel/Apple Silicon 和 TCC 重启恢复验证完成前，不增加任何外部动作或 capability adapter。
 - 暗光、遮挡、摄像头角度和手型会影响 Vision 置信度。
 - 当前只处理一只手；不支持多手协作。
 - V1 生命周期绑定 DSH；脱离 DSH 独立运行属于后续范围。
@@ -115,6 +116,13 @@ dsh plugin --profile web remove dsh-gesture-mouse
 
 详细状态机、延迟预算和阶段计划见
 [`docs/gesture-design.md`](docs/gesture-design.md)。
+
+## 公开契约与验证方向门
+
+- 其他插件只能依赖 [`Public Contract v1`](docs/public-contract-v1.md) 中列出的包根导出、DSH 工具与配置语义。
+- Unix socket、JSONL、token、PID、Swift 类型和原生 bundle 布局全部是私有实现，不得作为跨插件接口。
+- 后续 capability adapter 必须使用单独命名、版本化的公开契约。
+- 真人真机验证要求与证据格式见 [`V0 Validation Gate`](docs/validation-gate.md)。构建和单测通过不代表方向门通过。
 
 ## 社区与许可证
 

@@ -151,7 +151,10 @@ AVFoundation 采集 (480p@30fps) → 背压（只处理最新帧）
 - **V1 生命周期严格绑定 DSH**：插件加载后建立 IPC；默认 `autoStart:false`，只有显式 `gesture_start` 才拉起 Helper。插件 dispose → Helper 退出、摄像头关闭。**脱离 DSH 独立运行（LaunchAgent）留 V2**。
 - Helper 以独立 .app（LSUIElement）打包，插件经 **LaunchServices（`open`）** 拉起以获得**独立 TCC 授权**（裸 spawn 会继承父进程 DSH 的授权归属，权限引导体验差；spawn 仅作诊断 fallback）；dispose 经 IPC quit → 超时 SIGTERM/SIGKILL 兜底。
 
-### 7.2 V0 IPC 协议（JSONL over unix socket，`~/.dsh/state/dsh-gesture-mouse/helper.sock`，0600）
+### 7.2 V0 私有 IPC（维护者实现细节，非公开契约）
+
+> 其他插件不得依赖 socket 路径、消息形状、token、PID、状态名或 Swift 实现。
+> 唯一受支持的跨组件接口见 [`public-contract-v1.md`](public-contract-v1.md)。
 
 ```jsonc
 // Helper → 插件；每条都有 v:1
@@ -294,5 +297,6 @@ dsh-gesture-mouse/
 ## 10. 下一步
 
 1. 通过 DSH 的 `gesture_start` 首次启动 Helper，完成 Camera 与 PostEvent 授权。
-2. 跑 **V0 真人真机实验**：E1 延迟、E2 抖动、E3 误点、E5 CPU/能耗；根据数据调状态机、灵敏度和滤波参数。
-3. 本地闭环通过硬门槛后，再接 deterministic DSH 动作与 DeepSeek/Cordis 定制路由；V1 期间不做复杂设置 UI。
+2. 完成 [`V0 Validation Gate`](validation-gate.md) 的 E1–E7、Intel/Apple Silicon 与 TCC 重启恢复验证。
+3. 方向门通过前不增加外部 deterministic 动作、DeepSeek 调用或 capability adapter。
+4. 方向门通过后，任何 adapter 必须定义新的版本化公开契约，禁止依赖私有 IPC/PID/Swift 内部。

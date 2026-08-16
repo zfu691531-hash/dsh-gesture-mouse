@@ -8,10 +8,12 @@ import type { Config } from "./config.js";
 import { parseHelperMessage, type HelperMessage, type HelperState, type HelperStats, type PluginCommand } from "./protocol.js";
 import type { GestureTrigger, RouteResult } from "./router.js";
 import { TriggerRouter } from "./router.js";
+import { PUBLIC_CONTRACT_VERSION } from "./public-contract.js";
 
 const packageRoot = resolve(__dirname, "..");
 
 export interface GestureStatus {
+  contractVersion: typeof PUBLIC_CONTRACT_VERSION;
   platform: string;
   running: boolean;
   connected: boolean;
@@ -124,6 +126,7 @@ export class HelperManager {
 
   status(): GestureStatus {
     return {
+      contractVersion: PUBLIC_CONTRACT_VERSION,
       platform: process.platform,
       running: Boolean(this.helperPid || this.socket),
       connected: Boolean(this.socket),

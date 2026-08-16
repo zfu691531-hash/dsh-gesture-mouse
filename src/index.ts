@@ -3,6 +3,8 @@ import { Config as RawConfig } from "./config.js";
 import { HelperManager } from "./helper-manager.js";
 import { createTools } from "./tools.js";
 
+export { PUBLIC_CONTRACT_VERSION } from "./public-contract.js";
+
 export const name = "dsh-gesture-mouse";
 export const inject: string[] = ["tools"];
 export const Config = RawConfig;
