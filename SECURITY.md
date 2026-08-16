@@ -22,6 +22,7 @@ Do not include camera frames, personal paths, tokens, or other sensitive data in
 - Special gesture routes are disabled by default and always rate limited and deduplicated.
 - The IPC socket is mode `0600` and requires a per-launch random token.
 - DSH shutdown stops the Helper; failure to stop is handled by terminating only the authenticated Helper PID.
+- Other plugins must use the versioned public contract and must not depend on private IPC, PID, token, socket, bundle, or Swift implementation details.
 
 ## Failure degradation
 

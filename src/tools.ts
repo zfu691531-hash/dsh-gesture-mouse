@@ -5,6 +5,7 @@ const STATUS_OUTPUT = {
   type: "object" as const,
   additionalProperties: false,
   properties: {
+    contractVersion: { type: "integer" as const, enum: [1] as const, required: true as const },
     platform: { type: "string" as const, required: true as const },
     running: { type: "boolean" as const, required: true as const },
     connected: { type: "boolean" as const, required: true as const },
